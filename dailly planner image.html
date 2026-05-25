@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<title>Store Screenshots — Daily Planner</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #18181f; font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif; padding: 40px 20px; }
+  h1 { color: #fff; text-align: center; margin-bottom: 8px; font-size: 22px; letter-spacing: -0.3px; }
+  .subtitle { color: #888; text-align: center; margin-bottom: 30px; font-size: 14px; }
+  .download-all-btn { display: block; margin: 0 auto 44px; padding: 14px 38px; background: linear-gradient(135deg,#6366F1,#8B5CF6); color: #fff; border: none; border-radius: 50px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 24px rgba(99,102,241,0.4); }
+  .download-all-btn:hover { opacity: 0.88; }
+  .screenshots-grid { display: flex; flex-wrap: wrap; gap: 32px; justify-content: center; max-width: 1500px; margin: 0 auto; }
+  .shot-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .shot-label { color: #888; font-size: 12px; font-weight: 600; letter-spacing: 0.3px; }
+  .dl-btn { padding: 7px 18px; background: #2a2a35; color: #ccc; border: none; border-radius: 18px; font-size: 11px; font-weight: 600; cursor: pointer; }
+  .dl-btn:hover { background: #6366F1; color: #fff; }
+
+  /* 공통 폰 프레임 270×480 */
+  .phone-frame { width: 270px; height: 480px; border-radius: 34px; overflow: hidden; position: relative; flex-shrink: 0; box-shadow: 0 24px 64px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.06); }
+
+  /* ===================== SLIDE 1 — 히어로 ===================== */
+  .s1 { background: linear-gradient(155deg,#0e0e1a 0%,#16103a 55%,#0a1628 100%); height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:26px 20px; }
+  .s1-logo { width:60px; height:60px; background:linear-gradient(135deg,#6366F1,#8B5CF6); border-radius:17px; display:flex; align-items:center; justify-content:center; font-size:28px; margin-bottom:14px; box-shadow:0 8px 28px rgba(99,102,241,0.55); }
+  .s1-appname { font-size:25px; font-weight:800; color:#fff; margin-bottom:5px; letter-spacing:-0.5px; }
+  .s1-tag { font-size:12px; color:#8B93A7; text-align:center; line-height:19px; margin-bottom:26px; }
+  .s1-feats { display:flex; flex-direction:column; gap:9px; width:100%; }
+  .s1-feat { display:flex; align-items:center; gap:11px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.08); border-radius:13px; padding:10px 13px; }
+  .s1-fi { font-size:18px; flex-shrink:0; }
+  .s1-ft { font-size:12px; color:#D1D5DB; font-weight:600; line-height:1.3; }
+  .s1-badge { margin-top:22px; background:transparent; border:1.5px solid rgba(99,102,241,0.5); border-radius:50px; padding:8px 20px; font-size:11px; font-weight:700; color:#A5B4FC; }
+
+  /* ===================== SLIDE 2 — 홈 화면 ===================== */
+  .s2 { background:#F3F4F6; height:100%; display:flex; flex-direction:column; }
+  .s2-hd { background:#fff; padding:16px 14px 11px; flex-shrink:0; border-bottom:1px solid #F1F5F9; }
+  .s2-date { font-size:10px; color:#9CA3AF; font-weight:600; margin-bottom:1px; }
+  .s2-htitle { font-size:17px; font-weight:800; color:#111; margin-bottom:9px; }
+  .s2-drow { display:flex; gap:5px; overflow:hidden; }
+  .s2-dday { background:#F3F4F6; border-radius:7px; padding:4px 8px; font-size:9px; font-weight:700; color:#374151; white-space:nowrap; }
+  .s2-dnum { color:#6366F1; }
+  .s2-body { padding:9px 11px 0; flex:1; overflow:hidden; }
+  .s2-prog { background:#111; border-radius:14px; padding:13px; display:flex; gap:11px; align-items:center; margin-bottom:9px; }
+  .s2-ring { width:50px; height:50px; flex-shrink:0; }
+  .s2-rtrack { fill:none; stroke:rgba(255,255,255,0.13); stroke-width:5; }
+  .s2-rarc { fill:none; stroke:#6366F1; stroke-width:5; stroke-linecap:round; transform:rotate(-90deg); transform-origin:50% 50%; }
+  .s2-rlbl { fill:#fff; font-size:9px; font-weight:800; text-anchor:middle; dominant-baseline:middle; }
+  .s2-psub { color:#6B7280; font-size:9px; margin-bottom:2px; }
+  .s2-pmain { color:#fff; font-size:14px; font-weight:800; }
+  .s2-phint { color:#9CA3AF; font-size:8px; margin-top:1px; }
+  .s2-sec { font-size:9px; font-weight:700; color:#9CA3AF; text-transform:uppercase; letter-spacing:0.6px; margin-bottom:4px; }
+  .s2-memo { background:#fff; border-radius:8px; padding:8px 10px; margin-bottom:4px; display:flex; align-items:center; gap:7px; border:1px solid #F1F5F9; }
+  .s2-chk { width:16px; height:16px; border-radius:50%; border:2px solid #E5E7EB; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:8px; }
+  .s2-chk.done { background:#22C55E; border-color:#22C55E; color:#fff; }
+  .s2-mt { font-size:11px; font-weight:600; color:#111; }
+  .s2-mt.done { color:#B0B8C8; text-decoration:line-through; }
+  .s2-gcard { background:#fff; border-radius:8px; padding:8px 10px; margin-bottom:4px; display:flex; align-items:center; gap:8px; border:1px solid #F1F5F9; }
+  .s2-cbar { width:3px; height:28px; border-radius:2px; flex-shrink:0; }
+  .s2-ginfo { flex:1; }
+  .s2-gname { font-size:11px; font-weight:700; color:#111; margin-bottom:1px; }
+  .s2-gsub { font-size:9px; color:#9CA3AF; }
+  .s2-counter { display:flex; align-items:center; gap:2px; background:#F4F4F4; border-radius:12px; padding:3px 6px; }
+  .s2-cb { font-size:14px; color:#111; width:14px; text-align:center; }
+  .s2-cn { font-size:11px; font-weight:800; min-width:14px; text-align:center; color:#111; }
+  .s2-done-badge { background:#DCFCE7; border-radius:6px; padding:2px 6px; font-size:8px; font-weight:700; color:#16A34A; }
+  .s2-cap { background:linear-gradient(135deg,#6366F1,#7C3AED); padding:10px 13px; flex-shrink:0; }
+  .s2-ctitle { font-size:11px; font-weight:800; color:#fff; margin-bottom:1px; }
+  .s2-csub { font-size:8px; color:rgba(255,255,255,0.7); line-height:13px; }
+
+  /* ===================== SLIDE 3 — 홈 기능 강조 ===================== */
+  .s3 { background:#fff; height:100%; display:flex; flex-direction:column; }
+  .s3-top { background:linear-gradient(135deg,#0f0f1a,#1a1035); padding:20px 16px 18px; flex-shrink:0; }
+  .s3-tpre { font-size:9px; color:#A5B4FC; font-weight:700; letter-spacing:0.8px; text-transform:uppercase; margin-bottom:6px; }
+  .s3-ttitle { font-size:17px; font-weight:800; color:#fff; line-height:1.3; margin-bottom:4px; }
+  .s3-tsub { font-size:10px; color:#6B7280; line-height:15px; }
+  .s3-list { flex:1; padding:12px 14px 0; }
+  .s3-item { display:flex; align-items:flex-start; gap:11px; padding:11px 0; border-bottom:1px solid #F3F4F6; }
+  .s3-item:last-child { border-bottom:none; }
+  .s3-iicon { width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:17px; flex-shrink:0; }
+  .s3-itext { flex:1; }
+  .s3-iname { font-size:12px; font-weight:700; color:#111; margin-bottom:2px; }
+  .s3-idesc { font-size:10px; color:#6B7280; line-height:14px; }
+  .s3-cap { background:linear-gradient(135deg,#6366F1,#7C3AED); padding:10px 13px; flex-shrink:0; }
+  .s3-ctitle { font-size:11px; font-weight:800; color:#fff; margin-bottom:1px; }
+  .s3-csub { font-size:8px; color:rgba(255,255,255,0.7); }
+
+  /* ===================== SLIDE 4 — 계획표 ===================== */
+  .s4 { background:#F3F4F6; height:100%; display:flex; flex-direction:column; }
+  .s4-hd { background:#fff; padding:16px 12px 11px; flex-shrink:0; }
+  .s4-htitle { font-size:17px; font-weight:800; color:#111; margin-bottom:9px; }
+  .s4-cal { border-radius:11px; border:1px solid #EAEAEA; overflow:hidden; }
+  .s4-calhead { display:flex; justify-content:space-between; align-items:center; padding:7px 9px; background:#fff; }
+  .s4-month { font-size:11px; font-weight:700; color:#111; }
+  .s4-nav { font-size:14px; color:#9CA3AF; background:none; border:none; cursor:pointer; padding:0 3px; }
+  .s4-grid { display:grid; grid-template-columns:repeat(7,1fr); background:#fff; }
+  .s4-dn { text-align:center; font-size:7px; color:#9CA3AF; font-weight:700; padding:2px 0; border-bottom:1px solid #F3F4F6; }
+  .s4-cell { display:flex; flex-direction:column; align-items:center; padding:2px 1px; font-size:9px; min-height:30px; gap:1px; border:0.5px solid #FAFAFA; color:#374151; }
+  .s4-cell.sel { outline:2px solid #111; outline-offset:-1px; font-weight:800; }
+  .s4-cell.off { background:#FFF5F5; color:#FCA5A5; }
+  .s4-cell.dim { color:#D1D5DB; }
+  .s4-rate { font-size:6px; color:#111; font-weight:700; }
+  .s4-bar { width:55%; height:2px; border-radius:2px; }
+  .s4-dot { width:3px; height:3px; border-radius:50%; background:#374151; }
+  .s4-offlbl { font-size:6px; color:#EF4444; font-weight:700; }
+  .s4-body { padding:7px 11px 0; flex:1; }
+  .s4-dayoff { display:inline-flex; align-items:center; gap:4px; border:1.5px solid #EF4444; border-radius:20px; padding:5px 11px; font-size:10px; font-weight:700; color:#EF4444; background:none; margin-bottom:7px; }
+  .s4-minput { display:flex; gap:5px; margin-bottom:6px; }
+  .s4-mf { flex:1; background:#fff; border:1px solid #E5E7EB; border-radius:7px; padding:7px 8px; font-size:10px; color:#111; }
+  .s4-addbt { background:#111; width:30px; height:30px; border-radius:7px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:15px; border:none; flex-shrink:0; }
+  .s4-item { background:#fff; border-radius:8px; padding:8px 10px; display:flex; align-items:center; gap:6px; margin-bottom:5px; border:1px solid #F1F5F9; }
+  .s4-dsm { width:7px; height:7px; border-radius:50%; flex-shrink:0; }
+  .s4-iname { font-size:10px; font-weight:700; flex:1; color:#111; }
+  .s4-badge { background:#F3F4F6; border-radius:7px; padding:3px 6px; font-size:9px; font-weight:700; color:#374151; }
+  .s4-cap { background:linear-gradient(135deg,#10B981,#059669); padding:10px 13px; flex-shrink:0; }
+  .s4-ctitle { font-size:11px; font-weight:800; color:#fff; margin-bottom:1px; }
+  .s4-csub { font-size:8px; color:rgba(255,255,255,0.8); }
+
+  /* ===================== SLIDE 5 — 목표 관리 ===================== */
+  .s5 { background:#F3F4F6; height:100%; display:flex; flex-direction:column; }
+  .s5-hd { background:#fff; padding:16px 12px 11px; display:flex; justify-content:space-between; align-items:center; flex-shrink:0; }
+  .s5-htitle { font-size:17px; font-weight:800; color:#111; }
+  .s5-addbtn { background:#111; color:#fff; border:none; border-radius:16px; padding:6px 10px; font-size:10px; font-weight:700; }
+  .s5-body { padding:8px 10px; flex:1; }
+  .s5-subrow { display:flex; gap:5px; margin-bottom:8px; }
+  .s5-sbtn { background:#F3F4F6; border:none; border-radius:16px; padding:5px 8px; font-size:9px; font-weight:600; color:#6B7280; }
+  .s5-sbtn.hl { background:#FEF3C7; color:#B45309; }
+  .s5-goal { background:#fff; border-radius:10px; padding:10px; margin-bottom:6px; border:1px solid #E5E7EB; }
+  .s5-gtop { display:flex; align-items:center; gap:6px; margin-bottom:5px; }
+  .s5-gdot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+  .s5-gname { font-size:12px; font-weight:700; color:#111; flex:1; }
+  .s5-gdetail { font-size:9px; color:#9CA3AF; margin-bottom:4px; }
+  .s5-barbg { height:10px; background:#F3F4F6; border-radius:5px; position:relative; overflow:hidden; margin-bottom:3px; }
+  .s5-barfill { height:100%; border-radius:5px; position:absolute; left:0; top:0; }
+  .s5-bartxt { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:6.5px; font-weight:800; z-index:1; color:#fff; }
+  .s5-gdays { font-size:8px; color:#B0B8C4; }
+  .s5-cap { background:linear-gradient(135deg,#F59E0B,#D97706); padding:10px 13px; flex-shrink:0; }
+  .s5-ctitle { font-size:11px; font-weight:800; color:#fff; margin-bottom:1px; }
+  .s5-csub { font-size:8px; color:rgba(255,255,255,0.85); }
+
+  /* ===================== SLIDE 6 — D-Day & 동기화 ===================== */
+  .s6 { background:linear-gradient(155deg,#0e0e1a 0%,#16103a 55%,#0a1628 100%); height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px 16px; }
+  .s6-chip { background:rgba(99,102,241,0.18); border:1px solid rgba(99,102,241,0.35); border-radius:50px; padding:4px 12px; font-size:9px; font-weight:700; color:#A5B4FC; margin-bottom:12px; letter-spacing:0.3px; }
+  .s6-title { font-size:19px; font-weight:800; color:#fff; text-align:center; margin-bottom:5px; line-height:1.3; letter-spacing:-0.3px; }
+  .s6-sub { font-size:11px; color:#6B7280; text-align:center; margin-bottom:18px; line-height:16px; }
+  .s6-drow { display:flex; gap:7px; margin-bottom:14px; width:100%; }
+  .s6-dc { background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.1); border-radius:11px; padding:9px 6px; text-align:center; flex:1; }
+  .s6-dcname { font-size:9px; color:#6B7280; margin-bottom:3px; }
+  .s6-dcnum { font-size:18px; font-weight:800; color:#818CF8; line-height:1; }
+  .s6-dclbl { font-size:7px; color:#4B5563; margin-top:1px; }
+  .s6-sync { background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.25); border-radius:12px; padding:12px; width:100%; margin-bottom:14px; }
+  .s6-syncrow { display:flex; align-items:center; gap:9px; }
+  .s6-syncicon { font-size:20px; }
+  .s6-synctitle { font-size:12px; font-weight:700; color:#fff; margin-bottom:1px; }
+  .s6-syncsub { font-size:9px; color:#6EE7B7; }
+  .s6-devrow { display:flex; gap:4px; align-items:center; }
+  .s6-dev { display:flex; flex-direction:column; align-items:center; gap:3px; }
+  .s6-devicon { font-size:16px; }
+  .s6-devlbl { font-size:8px; color:#6B7280; font-weight:600; }
+  .s6-arrow { font-size:12px; color:#10B981; margin:0 2px; }
+
+  /* ===================== SLIDE 7 — 일정 편집 ===================== */
+  .s7 { background:#F3F4F6; height:100%; display:flex; flex-direction:column; }
+  .s7-hd { background:#fff; padding:14px 12px 10px; flex-shrink:0; }
+  .s7-back { font-size:9px; color:#6366F1; font-weight:700; margin-bottom:3px; }
+  .s7-htitle { font-size:14px; font-weight:800; color:#111; margin-bottom:1px; }
+  .s7-hsub { font-size:9px; color:#9CA3AF; }
+  .s7-body { padding:8px 10px; flex:1; }
+  .s7-warn { background:#F0FDF4; border:1px solid #86EFAC; border-radius:8px; padding:8px 10px; font-size:10px; font-weight:700; margin-bottom:8px; color:#15803D; display:flex; align-items:center; gap:5px; }
+  .s7-cal { background:#fff; border-radius:10px; padding:8px; margin-bottom:8px; border:1px solid #E5E7EB; }
+  .s7-calhead { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font-size:10px; font-weight:700; color:#111; }
+  .s7-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:2px; }
+  .s7-dcell { aspect-ratio:1; border-radius:6px; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:9px; background:#F9F9F9; color:#6B7280; }
+  .s7-dcell.has { color:#fff; font-weight:700; }
+  .s7-qn { font-size:7px; font-weight:700; }
+  .s7-inforow { display:flex; gap:6px; }
+  .s7-icard { flex:1; background:#fff; border-radius:8px; padding:8px 5px; border:1px solid #E5E7EB; text-align:center; }
+  .s7-inum { font-size:14px; font-weight:800; }
+  .s7-ilbl { font-size:7px; color:#9CA3AF; margin-top:1px; }
+  .s7-cap { background:linear-gradient(135deg,#AF52DE,#5F27CD); padding:10px 13px; flex-shrink:0; }
+  .s7-ctitle { font-size:11px; font-weight:800; color:#fff; margin-bottom:1px; }
+  .s7-csub { font-size:8px; color:rgba(255,255,255,0.8); }
+
+  /* ===================== SLIDE 8 — 온보딩 ===================== */
+  .s8 { background:#fff; height:100%; display:flex; flex-direction:column; }
+  .s8-hdr { padding:20px 13px 9px; display:flex; align-items:center; gap:10px; flex-shrink:0; }
+  .s8-icon { width:40px; height:40px; border-radius:11px; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
+  .s8-step { font-size:9px; color:#9CA3AF; font-weight:600; margin-bottom:1px; }
+  .s8-hrtitle { font-size:14px; font-weight:800; color:#111; }
+  .s8-skip { margin-left:auto; background:none; border:none; color:#9CA3AF; font-size:10px; cursor:pointer; white-space:nowrap; }
+  .s8-dots { display:flex; gap:4px; padding:0 13px 8px; flex-shrink:0; }
+  .s8-dot { width:4px; height:4px; border-radius:3px; background:#E5E7EB; }
+  .s8-dot.active { width:15px; background:#6366F1; }
+  .s8-cards { padding:0 12px; flex:1; overflow:hidden; }
+  .s8-card { background:#F9FAFB; border-radius:10px; padding:10px; margin-bottom:6px; border:1px solid #F0F0F0; }
+  .s8-ched { display:flex; align-items:center; gap:5px; margin-bottom:3px; }
+  .s8-cdot { width:5px; height:5px; border-radius:50%; flex-shrink:0; }
+  .s8-ctitle2 { font-size:11px; font-weight:700; color:#111; }
+  .s8-cbody { font-size:9px; color:#4B5563; line-height:14px; }
+  .s8-footer { display:flex; gap:6px; padding:8px 12px 13px; border-top:1px solid #F3F4F6; background:#fff; flex-shrink:0; }
+  .s8-backbtn { width:40px; height:42px; border-radius:10px; background:#F3F4F6; border:none; display:flex; align-items:center; justify-content:center; font-size:14px; color:#374151; }
+  .s8-nextbtn { flex:1; height:42px; background:#111; color:#fff; border:none; border-radius:10px; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .s8-cap { background:linear-gradient(135deg,#6366F1,#4F46E5); padding:10px 13px; flex-shrink:0; }
+  .s8-cap-title { font-size:11px; font-weight:800; color:#fff; margin-bottom:1px; }
+  .s8-cap-sub { font-size:8px; color:rgba(255,255,255,0.75); }
+</style>
+</head>
+<body>
+
+<h1>📱 Daily Planner — Store Screenshots</h1>
+<p class="subtitle">각 슬라이드를 개별 다운로드하거나 전체를 한 번에 저장하세요</p>
+<button class="download-all-btn" onclick="downloadAll()">⬇ 전체 이미지 다운로드 (8장)</button>
+
+<div class="screenshots-grid">
+
+  <!-- ===== SLIDE 1 : 히어로 ===== -->
+  <div class="shot-wrap">
+    <div class="shot-label">1 / 8 — 앱 소개</div>
+    <div class="phone-frame" id="slide-1">
+      <div class="s1">
+        <div class="s1-logo">📚</div>
+        <div class="s1-appname">Daily Planner</div>
+        <div class="s1-tag">목표를 세우고, 매일 기록하고,<br>나만의 성장을 확인하세요</div>
+        <div class="s1-feats">
+          <div class="s1-feat"><span class="s1-fi">🎯</span><span class="s1-ft">목표 설정 &amp; 날짜별 자동 분배</span></div>
+          <div class="s1-feat"><span class="s1-fi">📅</span><span class="s1-ft">주간 달력으로 진도 한눈에 확인</span></div>
+          <div class="s1-feat"><span class="s1-fi">☁️</span><span class="s1-ft">어떤 기기든 실시간 동기화</span></div>
+          <div class="s1-feat"><span class="s1-fi">📊</span><span class="s1-ft">D-Day 카운터 &amp; 달성률 그래프</span></div>
+        </div>
+        <div class="s1-badge">무료 · 광고 없음</div>
+      </div>
+    </div>
+    <button class="dl-btn" onclick="downloadSlide('slide-1','01_hero')">⬇ 다운로드</button>
+  </div>
+
+  <!-- ===== SLIDE 2 : 홈 화면 ===== -->
+  <div class="shot-wrap">
+    <div class="shot-label">2 / 8 — 홈 화면</div>
+    <div class="phone-frame" id="slide-2">
+      <div class="s2">
+        <div class="s2-hd">
+          <div class="s2-date">목요일, 2026년 5월 8일</div>
+          <div class="s2-htitle">오늘의 플래너</div>
+          <div class="s2-drow">
+            <div class="s2-dday">수능 <span class="s2-dnum">D-182</span></div>
+            <div class="s2-dday">기말고사 <span class="s2-dnum">D-28</span></div>
+            <div class="s2-dday" style="color:#9CA3AF">+ Add D-Day</div>
+          </div>
+        </div>
+        <div class="s2-body">
+          <div class="s2-prog">
+            <svg class="s2-ring" viewBox="0 0 50 50">
+              <circle class="s2-rtrack" cx="25" cy="25" r="19"/>
+              <circle class="s2-rarc" cx="25" cy="25" r="19"
+                stroke-dasharray="119.38 119.38" stroke-dashoffset="41.78"/>
+              <text class="s2-rlbl" x="25" y="25">65%</text>
+            </svg>
+            <div>
+              <div class="s2-psub">오늘의 달성률</div>
+              <div class="s2-pmain">65% 완료</div>
+              <div class="s2-phint">Tasks 1/2 · Goals 1/2</div>
+            </div>
+          </div>
+          <div class="s2-sec">Tasks</div>
+          <div class="s2-memo">
+            <div class="s2-chk done">✓</div>
+            <span class="s2-mt done">단어 50개 암기</span>
+          </div>
+          <div class="s2-memo">
+            <div class="s2-chk"></div>
+            <span class="s2-mt">인강 1강 듣기</span>
+          </div>
+          <div class="s2-sec" style="margin-top:6px">Goals</div>
+          <div class="s2-gcard" style="border-color:#E0E7FF;border-width:1.5px">
+            <div class="s2-cbar" style="background:#6366F1"></div>
+            <div class="s2-ginfo">
+              <div class="s2-gname">수학 문제집</div>
+              <div class="s2-gsub">20 / 20 문제</div>
+            </div>
+            <span class="s2-done-badge">완료 ✓</span>
+          </div>
+          <div class="s2-gcard">
+            <div class="s2-cbar" style="background:#FF9500"></div>
+            <div class="s2-ginfo">
+              <div class="s2-gname">영어 단어</div>
+              <div class="s2-gsub">30 / 50 단어</div>
+            </div>
+            <div class="s2-counter">
+              <span class="s2-cb">−</span><span class="s2-cn">30</span><span class="s2-cb">+</span>
+            </div>
+          </div>
+        </div>
+        <div class="s2-cap">
+          <div class="s2-ctitle">오늘 할 일을 한눈에 정리</div>
+          <div class="s2-csub">Tasks와 Goals를 함께 관리하고<br>달성률을 실시간으로 확인해요</div>
+        </div>
+      </div>
+    </div>
+    <button class="dl-btn" onclick="downloadSlide('slide-2','02_home')">⬇ 다운로드</button>
+  </div>
+
+  <!-- ===== SLIDE 3 : 홈 기능 강조 ===== -->
+  <div class="shot-wrap">
+    <div class="shot-label">3 / 8 — 홈 주요 기능</div>
+    <div class="phone-frame" id="slide-3">
+      <div class="s3">
+        <div class="s3-top">
+          <div class="s3-tpre">HOME SCREEN</div>
+          <div class="s3-ttitle">홈 화면에서<br>다 해결됩니다</div>
+          <div class="s3-tsub">날짜 이동부터 기록까지, 복잡한 화면 전환 없이</div>
+        </div>
+        <div class="s3-list">
+          <div class="s3-item">
+            <div class="s3-iicon" style="background:#EEF2FF">📊</div>
+            <div class="s3-itext">
+              <div class="s3-iname">원형 달성률 그래프</div>
+              <div class="s3-idesc">오늘 목표 + 할 일을 합산해 완료율을 시각적으로 표시</div>
+            </div>
+          </div>
+          <div class="s3-item">
+            <div class="s3-iicon" style="background:#FEF3C7">🗓️</div>
+            <div class="s3-itext">
+              <div class="s3-iname">날짜 자유 이동</div>
+              <div class="s3-idesc">화살표로 하루씩, 달력 탭으로 원하는 날짜로 바로 이동</div>
+            </div>
+          </div>
+          <div class="s3-item">
+            <div class="s3-iicon" style="background:#DCFCE7">✅</div>
+            <div class="s3-itext">
+              <div class="s3-iname">목표 진도 즉시 기록</div>
+              <div class="s3-idesc">− / + 버튼으로 오늘 한 양을 바로 입력, 자동 저장</div>
+            </div>
+          </div>
+          <div class="s3-item">
+            <div class="s3-iicon" style="background:#EDE9FE">🔖</div>
+            <div class="s3-itext">
+              <div class="s3-iname">D-Day 배지</div>
+              <div class="s3-idesc">시험일·마감일을 등록하면 상단에 항상 카운트다운 표시</div>
+            </div>
+          </div>
+        </div>
+        <div class="s3-cap">
+          <div class="s3-ctitle">복잡하지 않게, 꼭 필요한 것만</div>
+          <div class="s3-csub">홈 탭 하나로 오늘 하루를 완성하세요</div>
+        </div>
+      </div>
+    </div>
+    <button class="dl-btn" onclick="downloadSlide('slide-3','03_home_features')">⬇ 다운로드</button>
+  </div>
+
+  <!-- ===== SLIDE 4 : 계획표 ===== -->
+  <div class="shot-wrap">
+    <div class="shot-label">4 / 8 — 주간 계획표</div>
+    <div class="phone-frame" id="slide-4">
+      <div class="s4">
+        <div class="s4-hd">
+          <div class="s4-htitle">Weekly Schedule</div>
+          <div class="s4-cal">
+            <div class="s4-calhead">
+              <button class="s4-nav">‹</button>
+              <span class="s4-month">2026년 5월</span>
+              <button class="s4-nav">›</button>
+            </div>
+            <div class="s4-grid">
+              <div class="s4-dn">S</div><div class="s4-dn">M</div><div class="s4-dn">T</div><div class="s4-dn">W</div><div class="s4-dn">T</div><div class="s4-dn">F</div><div class="s4-dn">S</div>
+              <div class="s4-cell dim"></div><div class="s4-cell dim"></div><div class="s4-cell dim"></div><div class="s4-cell dim"></div>
+              <div class="s4-cell">1<div class="s4-bar" style="background:#6366F1"></div><span class="s4-rate">80%</span></div>
+              <div class="s4-cell">2<div class="s4-bar" style="background:#FF9500"></div></div>
+              <div class="s4-cell">3<div class="s4-dot"></div></div>
+              <div class="s4-cell">4<div class="s4-dot"></div></div>
+              <div class="s4-cell">5<div class="s4-dot"></div></div>
+              <div class="s4-cell">6<div class="s4-bar" style="background:#34C759"></div><span class="s4-rate">100%</span></div>
+              <div class="s4-cell sel">7<div class="s4-bar" style="background:#6366F1"></div><span class="s4-rate">65%</span></div>
+              <div class="s4-cell">8<div class="s4-bar" style="background:#FF9500"></div></div>
+              <div class="s4-cell off">9<span class="s4-offlbl">OFF</span></div>
+              <div class="s4-cell off">10<span class="s4-offlbl">OFF</span></div>
+              <div class="s4-cell">11</div>
+              <div class="s4-cell">12<div class="s4-bar" style="background:#6366F1"></div><span class="s4-rate">40%</span></div>
+              <div class="s4-cell">13</div>
+              <div class="s4-cell">14</div>
+              <div class="s4-cell">15<div class="s4-bar" style="background:#34C759"></div></div>
+              <div class="s4-cell">16</div>
+              <div class="s4-cell">17</div>
+            </div>
+          </div>
+        </div>
+        <div class="s4-body">
+          <button class="s4-dayoff">휴일 설정 (Day-off)</button>
+          <div class="s4-minput">
+            <input class="s4-mf" placeholder="할 일 추가..." readonly/>
+            <div class="s4-addbt">+</div>
+          </div>
+          <div class="s4-item"><div class="s4-dsm" style="background:#6366F1"></div><span class="s4-iname">수학 문제집</span><span class="s4-badge">20문제</span></div>
+          <div class="s4-item"><div class="s4-dsm" style="background:#FF9500"></div><span class="s4-iname">영어 단어</span><span class="s4-badge">50단어</span></div>
+          <div class="s4-item"><div class="s4-dsm" style="background:#34C759"></div><span class="s4-iname">독서</span><span class="s4-badge">20쪽</span></div>
+        </div>
+        <div class="s4-cap">
+          <div class="s4-ctitle">달력으로 한 달을 한눈에</div>
+          <div class="s4-csub">달성률 · Day-off · 할 일 관리까지 한 화면에서</div>
+        </div>
+      </div>
+    </div>
+    <button class="dl-btn" onclick="downloadSlide('slide-4','04_weekly')">⬇ 다운로드</button>
+  </div>
+
+  <!-- ===== SLIDE 5 : 목표 관리 ===== -->
+  <div class="shot-wrap">
+    <div class="shot-label">5 / 8 — 목표 관리</div>
+    <div class="phone-frame" id="slide-5">
+      <div class="s5">
+        <div class="s5-hd">
+          <div class="s5-htitle">Goals</div>
+          <div class="s5-addbtn">+ Add Goal</div>
+        </div>
+        <div class="s5-body">
+          <div class="s5-subrow">
+            <div class="s5-sbtn hl">🏆 Completed · 2</div>
+            <div class="s5-sbtn">Edit Order</div>
+          </div>
+          <div class="s5-goal" style="border-color:#C7D2FE;border-width:1.5px">
+            <div class="s5-gtop">
+              <div class="s5-gdot" style="background:#6366F1"></div>
+              <div class="s5-gname">수학 문제집</div>
+              <span style="font-size:13px">✅</span>
+            </div>
+            <div class="s5-gdetail">오늘 20 / 20 문제 · 전체 340 / 500</div>
+            <div class="s5-barbg"><div class="s5-barfill" style="width:68%;background:#6366F1"></div><div class="s5-bartxt">68%</div></div>
+            <div class="s5-gdays">월~금 · 마감 2026.07.31</div>
+          </div>
+          <div class="s5-goal">
+            <div class="s5-gtop">
+              <div class="s5-gdot" style="background:#FF9500"></div>
+              <div class="s5-gname">영어 단어</div>
+            </div>
+            <div class="s5-gdetail">오늘 30 / 50 단어 · 전체 1,230 / 3,000</div>
+            <div class="s5-barbg"><div class="s5-barfill" style="width:41%;background:#FF9500"></div><div class="s5-bartxt">41%</div></div>
+            <div class="s5-gdays">월~금 · 마감 2026.12.31</div>
+          </div>
+          <div class="s5-goal">
+            <div class="s5-gtop">
+              <div class="s5-gdot" style="background:#34C759"></div>
+              <div class="s5-gname">독서</div>
+            </div>
+            <div class="s5-gdetail">오늘 0 / 20 쪽 · 전체 80 / 300</div>
+            <div class="s5-barbg"><div class="s5-barfill" style="width:27%;background:#34C759"></div><div class="s5-bartxt">27%</div></div>
+            <div class="s5-gdays">화·목·토 · 마감 2026.09.30</div>
+          </div>
+        </div>
+        <div class="s5-cap">
+          <div class="s5-ctitle">목표를 끝까지 해내는 방법</div>
+          <div class="s5-csub">자동 분배 · 진행률 · 완료 목표 아카이브</div>
+        </div>
+      </div>
+    </div>
+    <button class="dl-btn" onclick="downloadSlide('slide-5','05_goals')">⬇ 다운로드</button>
+  </div>
+
+  <!-- ===== SLIDE 6 : D-Day & 동기화 ===== -->
+  <div class="shot-wrap">
+    <div class="shot-label">6 / 8 — D-Day &amp; 동기화</div>
+    <div class="phone-frame" id="slide-6">
+      <div class="s6">
+        <div class="s6-chip">✦ 편의 기능</div>
+        <div class="s6-title">중요한 날,<br>절대 놓치지 마세요</div>
+        <div class="s6-sub">시험일·마감일·기념일을 등록하면<br>홈 화면 상단에 항상 보여요</div>
+        <div class="s6-drow">
+          <div class="s6-dc">
+            <div class="s6-dcname">수능</div>
+            <div class="s6-dcnum">182</div>
+            <div class="s6-dclbl">days left</div>
+          </div>
+          <div class="s6-dc">
+            <div class="s6-dcname">기말고사</div>
+            <div class="s6-dcnum">28</div>
+            <div class="s6-dclbl">days left</div>
+          </div>
+          <div class="s6-dc">
+            <div class="s6-dcname">생일</div>
+            <div class="s6-dcnum" style="color:#34D399">D-0</div>
+            <div class="s6-dclbl">오늘!</div>
+          </div>
+        </div>
+        <div class="s6-sync">
+          <div class="s6-syncrow">
+            <div class="s6-syncicon">☁️</div>
+            <div>
+              <div class="s6-synctitle">실시간 기기 동기화</div>
+              <div class="s6-syncsub">로그인 한 번으로 모든 기기에서 같은 데이터</div>
+            </div>
+          </div>
+        </div>
+        <div class="s6-devrow">
+          <div class="s6-dev"><div class="s6-devicon">📱</div><div class="s6-devlbl">Android</div></div>
+          <div class="s6-arrow">⇄</div>
+          <div class="s6-dev"><div class="s6-devicon">💻</div><div class="s6-devlbl">Web</div></div>
+          <div class="s6-arrow">⇄</div>
+          <div class="s6-dev"><div class="s6-devicon">📱</div><div class="s6-devlbl">iPhone</div></div>
+        </div>
+      </div>
+    </div>
+    <button class="dl-btn" onclick="downloadSlide('slide-6','06_dday_sync')">⬇ 다운로드</button>
+  </div>
+
+  <!-- ===== SLIDE 7 : 일정 직접 편집 ===== -->
+  <div class="shot-wrap">
+    <div class="shot-label">7 / 8 — 일정 직접 편집</div>
+    <div class="phone-frame" id="slide-7">
+      <div class="s7">
+        <div class="s7-hd">
+          <div class="s7-back">← 수학 문제집</div>
+          <div class="s7-htitle">일정 직접 편집</div>
+          <div class="s7-hsub">날짜를 탭해서 할당량을 마음대로 바꿔요</div>
+        </div>
+        <div class="s7-body">
+          <!-- 총량: 200문제 (10일 × 20문제), 완료: 60, 남은: 140 -->
+          <div class="s7-warn">✓ 남은 할당량 0 — 저장할 수 있어요</div>
+          <div class="s7-cal">
+            <div class="s7-calhead">
+              <span>‹</span><span>2026년 5월</span><span>›</span>
+            </div>
+            <div class="s7-grid">
+              <div class="s7-dcell"></div><div class="s7-dcell"></div><div class="s7-dcell"></div><div class="s7-dcell"></div>
+              <div class="s7-dcell has" style="background:#6366F1">1<div class="s7-qn">20</div></div>
+              <div class="s7-dcell has" style="background:#6366F1">2<div class="s7-qn">20</div></div>
+              <div class="s7-dcell">3</div>
+              <div class="s7-dcell">4</div>
+              <div class="s7-dcell has" style="background:#6366F1">5<div class="s7-qn">20</div></div>
+              <div class="s7-dcell has" style="background:#6366F1">6<div class="s7-qn">20</div></div>
+              <div class="s7-dcell has" style="background:#6366F1">7<div class="s7-qn">20</div></div>
+              <div class="s7-dcell has" style="background:#6366F1">8<div class="s7-qn">20</div></div>
+              <div class="s7-dcell">9</div>
+              <div class="s7-dcell">10</div>
+              <div class="s7-dcell">11</div>
+              <div class="s7-dcell has" style="background:#6366F1">12<div class="s7-qn">20</div></div>
+              <div class="s7-dcell has" style="background:#AF52DE">13<div class="s7-qn">30</div></div>
+              <div class="s7-dcell has" style="background:#6366F1">14<div class="s7-qn">10</div></div>
+              <div class="s7-dcell has" style="background:#6366F1">15<div class="s7-qn">20</div></div>
+              <div class="s7-dcell">16</div>
+              <div class="s7-dcell">17</div>
+            </div>
+          </div>
+          <!-- 총량 200문제, 완료 60, 남은 140 -->
+          <div class="s7-inforow">
+            <div class="s7-icard"><div class="s7-inum" style="color:#6366F1">200</div><div class="s7-ilbl">총 목표량</div></div>
+            <div class="s7-icard"><div class="s7-inum" style="color:#22C55E">60</div><div class="s7-ilbl">완료</div></div>
+            <div class="s7-icard"><div class="s7-inum" style="color:#F59E0B">140</div><div class="s7-ilbl">남은 양</div></div>
+          </div>
+        </div>
+        <div class="s7-cap">
+          <div class="s7-ctitle">내 페이스대로 조정</div>
+          <div class="s7-csub">바쁜 날은 줄이고, 여유 있는 날은 더 많이</div>
+        </div>
+      </div>
+    </div>
+    <button class="dl-btn" onclick="downloadSlide('slide-7','07_schedule_edit')">⬇ 다운로드</button>
+  </div>
+
+  <!-- ===== SLIDE 8 : 온보딩 가이드 ===== -->
+  <div class="shot-wrap">
+    <div class="shot-label">8 / 8 — 온보딩 가이드</div>
+    <div class="phone-frame" id="slide-8">
+      <div class="s8">
+        <div class="s8-hdr">
+          <div class="s8-icon" style="background:#EEF2FF">🏠</div>
+          <div>
+            <div class="s8-step">1 / 4</div>
+            <div class="s8-hrtitle">홈 — 오늘의 플래너</div>
+          </div>
+          <button class="s8-skip">건너뛰기</button>
+        </div>
+        <div class="s8-dots">
+          <div class="s8-dot active"></div>
+          <div class="s8-dot"></div>
+          <div class="s8-dot"></div>
+          <div class="s8-dot"></div>
+        </div>
+        <div class="s8-cards">
+          <div class="s8-card">
+            <div class="s8-ched"><div class="s8-cdot" style="background:#6366F1"></div><div class="s8-ctitle2">날짜 이동</div></div>
+            <div class="s8-cbody">화살표(‹ ›)로 날짜를 이동하거나 날짜를 탭해 달력으로 바로 이동해요.</div>
+          </div>
+          <div class="s8-card">
+            <div class="s8-ched"><div class="s8-cdot" style="background:#22C55E"></div><div class="s8-ctitle2">진도율 그래프</div></div>
+            <div class="s8-cbody">오늘 목표와 Tasks를 합산한 완료율을 원형 그래프로 표시해요.</div>
+          </div>
+          <div class="s8-card">
+            <div class="s8-ched"><div class="s8-cdot" style="background:#F59E0B"></div><div class="s8-ctitle2">D-Day 배지</div></div>
+            <div class="s8-cbody">+ Add D-Day로 시험일·마감일을 등록하면 상단에 항상 표시돼요.</div>
+          </div>
+          <div class="s8-card">
+            <div class="s8-ched"><div class="s8-cdot" style="background:#AF52DE"></div><div class="s8-ctitle2">Goals 진도 기록</div></div>
+            <div class="s8-cbody">목표 카드의 − / + 버튼으로 오늘 한 양을 바로 기록하세요.</div>
+          </div>
+        </div>
+        <div class="s8-footer">
+          <div class="s8-backbtn">‹</div>
+          <div class="s8-nextbtn">다음</div>
+        </div>
+        <div class="s8-cap">
+          <div class="s8-cap-title">처음 써도 바로 알 수 있어요</div>
+          <div class="s8-cap-sub">설치 시 자동 안내 · 설정에서 언제든 다시 보기</div>
+        </div>
+      </div>
+    </div>
+    <button class="dl-btn" onclick="downloadSlide('slide-8','08_onboarding')">⬇ 다운로드</button>
+  </div>
+
+</div><!-- end screenshots-grid -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+async function downloadSlide(id, filename) {
+  const el = document.getElementById(id);
+  const btn = el.closest('.shot-wrap').querySelector('.dl-btn');
+  const orig = btn.textContent;
+  btn.textContent = '생성 중...'; btn.disabled = true;
+  try {
+    const canvas = await html2canvas(el, { scale: 4, useCORS: true, backgroundColor: null, logging: false });
+    const a = document.createElement('a');
+    a.download = 'dailyplanner_' + filename + '.png';
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  } catch(e) { alert('오류: ' + e.message); }
+  finally { btn.textContent = orig; btn.disabled = false; }
+}
+
+async function downloadAll() {
+  const btn = document.querySelector('.download-all-btn');
+  btn.disabled = true;
+  const slides = [
+    ['slide-1','01_hero'], ['slide-2','02_home'], ['slide-3','03_home_features'],
+    ['slide-4','04_weekly'], ['slide-5','05_goals'], ['slide-6','06_dday_sync'],
+    ['slide-7','07_schedule_edit'], ['slide-8','08_onboarding'],
+  ];
+  for (let i = 0; i < slides.length; i++) {
+    btn.textContent = '⏳ (' + (i+1) + '/' + slides.length + ') 생성 중...';
+    const canvas = await html2canvas(document.getElementById(slides[i][0]), { scale: 4, useCORS: true, backgroundColor: null, logging: false });
+    const a = document.createElement('a'); a.download = 'dailyplanner_' + slides[i][1] + '.png'; a.href = canvas.toDataURL('image/png'); a.click();
+    await new Promise(r => setTimeout(r, 700));
+  }
+  btn.textContent = '⬇ 전체 이미지 다운로드 (8장)'; btn.disabled = false;
+}
+</script>
+</body>
+</html>
